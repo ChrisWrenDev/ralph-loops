@@ -1,0 +1,13 @@
+{
+  "active": [
+    {
+      "id": "H1",
+      "hypothesis": "getUserById returns null because database call is not awaited",
+      "tests": ["tests/userService.test.ts::returns user when id exists"],
+      "files": ["src/services/userService.ts"]
+    }
+  ],
+  "disproven": [],
+  "resolved": [],
+  "focus": "H1"
+}
