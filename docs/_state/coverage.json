@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "root": "repo",
+  "nodes": {
+    "repo": {
+      "type": "repository",
+      "path": ".",
+      "status": "in_progress",
+      "children": ["module:auth", "module:billing"],
+      "completion": {
+        "total": 2,
+        "complete": 1
+      }
+    },
+    "module:auth": {
+      "type": "module",
+      "label": "auth",
+      "source_paths": ["src/auth", "src/lib/jwt", "tests/auth"],
+      "status": "in_progress",
+      "children": [
+        "file:docs/modules/auth.md",
+        "file:docs/runbooks/auth-debugging.md"
+      ],
+      "planned_files": [
+        "docs/modules/auth.md",
+        "docs/runbooks/auth-debugging.md"
+      ],
+      "review_status": "needs_review",
+      "drift_status": "unknown"
+    },
+    "file:docs/modules/auth.md": {
+      "type": "doc_file",
+      "path": "docs/modules/auth.md",
+      "status": "in_progress",
+      "children": [
+        "section:auth-overview",
+        "section:auth-key-files",
+        "section:auth-login-flow",
+        "section:auth-failure-modes"
+      ],
+      "review_status": "changes_requested"
+    },
+    "section:auth-overview": {
+      "type": "section",
+      "title": "Overview",
+      "status": "complete",
+      "evidence": ["src/auth/index.ts", "tests/auth/login.test.ts"],
+      "review_status": "approved"
+    },
+    "section:auth-key-files": {
+      "type": "section",
+      "title": "Key Files",
+      "status": "complete",
+      "evidence": ["src/auth/service.ts", "src/auth/controller.ts"],
+      "review_status": "approved"
+    },
+    "section:auth-login-flow": {
+      "type": "section",
+      "title": "Authentication Flow",
+      "status": "blocked",
+      "blockers": ["Retry behavior not yet verified from source"],
+      "review_status": "needs_revision"
+    },
+    "section:auth-failure-modes": {
+      "type": "section",
+      "title": "Failure Modes",
+      "status": "planned",
+      "review_status": "not_started"
+    }
+  }
+}
